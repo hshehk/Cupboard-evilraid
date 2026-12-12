@@ -4,6 +4,7 @@ import java.util.Iterator;
 
 import org.bukkit.Bukkit;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.entity.HumanEntity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -47,7 +48,7 @@ public class TNTCraftListener extends MyListener {
     	item.setItemMeta(meta);
     	Util.markSpecialTNTItem(item); // 標記成特殊TNT，跟原版TNT區分，放置時才會走邪惡精華/自動引爆邏輯
     	
-    	ShapedRecipe shapedRecipe = new ShapedRecipe(item);
+    	ShapedRecipe shapedRecipe = new ShapedRecipe(new NamespacedKey(this.plugin, "special_tnt"), item);
     	shapedRecipe.shape("GGG", "GTG", "GGG");
     	shapedRecipe.setIngredient('G', Material.GUNPOWDER);
     	shapedRecipe.setIngredient('T', Material.TNT);
@@ -55,7 +56,7 @@ public class TNTCraftListener extends MyListener {
     	
     	//setup 原版TNT：真正原版配方＆外觀，不帶任何標記
     	item = new ItemStack(Material.TNT);
-    	shapedRecipe = new ShapedRecipe(item);
+    	shapedRecipe = new ShapedRecipe(new NamespacedKey(this.plugin, "vanilla_tnt"), item);
     	shapedRecipe.shape("GSG", "SGS", "GSG");
     	shapedRecipe.setIngredient('S', Material.SAND);
     	shapedRecipe.setIngredient('G', Material.GUNPOWDER);
